@@ -5,7 +5,7 @@ services:
       dockerfile: Dockerfile
       args:
         UPSTREAM_REPO: ${UPSTREAM_REPO:-https://github.com/Alishahryar1/free-claude-code.git}
-        UPSTREAM_REF: ${UPSTREAM_REF:-e614c49cf0531a611244e4341a9142efeef6064d}
+        UPSTREAM_REF: ${UPSTREAM_REF:-51cc4be3e47adee3bbdd1e21f5049790d9a5fff8}
     container_name: free-claude-code-isolated
     env_file:
       - .env.container
