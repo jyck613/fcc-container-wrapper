@@ -26,7 +26,7 @@ runtime story:
 - Upstream repository:
 	https://github.com/Alishahryar1/free-claude-code
 - Wrapper build pin (default):
-	`51cc4be3e47adee3bbdd1e21f5049790d9a5fff8`
+	`a8b6dabfaa039a7f14dcecc742e688fa6285adb6`
 - This repo wraps upstream runtime behavior and does not modify upstream code in
 	place.
 
