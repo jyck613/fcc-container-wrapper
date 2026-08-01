@@ -2,7 +2,7 @@
 
 # Pinned upstream source for reproducible builds.
 ARG UPSTREAM_REPO=https://github.com/Alishahryar1/free-claude-code.git
-ARG UPSTREAM_REF=a8b6dabfaa039a7f14dcecc742e688fa6285adb6
+ARG UPSTREAM_REF=c36c97f8a4120680fef8ce96cb51a8d90e24809d
 
 # ----------------------------------------------------------------------------
 # Builder stage: clone upstream and resolve dependencies. None of the build
