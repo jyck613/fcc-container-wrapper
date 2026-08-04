@@ -27,7 +27,7 @@ This keeps the runtime image at roughly 244 MB.
 
 ## Default upstream pin
 
-- `6d42adfeea61f4eb576741e5bf43ecb32aff4ed4`
+- `a01c282ac6833c6d24848c6a7724dad0fcce748d`
 
 ## How to update upstream pin
 
