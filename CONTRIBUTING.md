@@ -20,7 +20,7 @@ Avoid changing upstream internals directly in this repository.
 
 ```bash
 bash -n start.sh stop.sh verify.sh
-./start.sh
+FCC_LAUNCH_CLAUDE=0 ./start.sh
 ./verify.sh
 ./stop.sh
 ```
@@ -33,5 +33,5 @@ bash -n start.sh stop.sh verify.sh
 Prefer concise conventional-style summaries, for example:
 
 - `feat: add verify script for health checks`
-- `docs: clarify OpenRouter setup path`
+- `docs: clarify OmniRoute provider routing`
 - `ci: add docker smoke workflow`

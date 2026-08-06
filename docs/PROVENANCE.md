@@ -34,7 +34,7 @@ This keeps the runtime image at roughly 244 MB.
 Run with new build args:
 
 ```bash
-UPSTREAM_REF=<new-commit-or-tag> ./start.sh
+UPSTREAM_REF=<new-commit-or-tag> FCC_LAUNCH_CLAUDE=0 ./start.sh
 ```
 
 Then validate with:

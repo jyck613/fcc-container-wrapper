@@ -15,7 +15,7 @@ Use SemVer for wrapper releases:
 
 ```bash
 bash -n start.sh stop.sh verify.sh
-./start.sh
+FCC_LAUNCH_CLAUDE=0 ./start.sh
 ./verify.sh
 ./stop.sh
 ```

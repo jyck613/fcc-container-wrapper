@@ -14,3 +14,10 @@ services:
     restart: unless-stopped
     extra_hosts:
       - "host.docker.internal:host-gateway"
+    networks:
+      - omniroute
+
+networks:
+  omniroute:
+    name: ${OMNIROUTE_NETWORK:-hermes-net}
+    external: true

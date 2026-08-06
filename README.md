@@ -34,7 +34,7 @@ runtime story:
 
 - builds a local Docker image from a pinned upstream commit
 - runs `fcc-server` at `http://127.0.0.1:18082`
-- supports provider routing via `.env.container` (OpenRouter, NIM, Ollama, etc.)
+- routes through the existing OmniRoute gateway via `.env.container`
 - provides health and auth verification with one command
 
 ## Why this architecture
@@ -50,6 +50,12 @@ runtime story:
 
 - Docker Engine (with daemon running)
 - Bash shell
+- A running OmniRoute Docker container named `omniroute` on `hermes-net`
+
+`./start.sh` checks this dependency before it builds FCC. It starts an existing
+stopped OmniRoute container, but does not create one because OmniRoute owns the
+persisted provider credentials and routing configuration. On this host, start
+it through `/vm-kb/hermes/run-hermes.sh`.
 
 ### Clone
 
@@ -66,11 +72,21 @@ cd fcc-container-wrapper
 cp .env.container.example .env.container
 ```
 
-2. Edit provider settings in `.env.container`:
+2. The default `.env.container` routes through OmniRoute using
+	`lmstudio/auto/best-coding`. The wrapper joins `hermes-net`, where OmniRoute
+	is available as `http://omniroute:20128/v1`.
 
-- set `OPENROUTER_API_KEY` or other provider credential
-- choose model in `MODEL`
-- keep `ANTHROPIC_AUTH_TOKEN` for local proxy auth
+3. Choose the OmniRoute model or combo in `MODEL`, and keep
+	`ANTHROPIC_AUTH_TOKEN` for local proxy auth. `auto/best-coding` lets
+	OmniRoute select any eligible provider; it does not force GitHub Copilot.
+	To require Copilot, set an explicit model such as
+	`MODEL=lmstudio/github/claude-opus-4.8`.
+
+OmniRoute owns upstream provider authentication and routing. This host already
+has its GitHub Copilot connection configured, so FCC does not need a separate
+Copilot credential. A Claude Code startup banner is client-side metadata; use
+OmniRoute request logs or dashboard telemetry to identify the provider that
+actually served a request.
 
 ## Use
 
@@ -79,6 +95,19 @@ cp .env.container.example .env.container
 ```bash
 ./start.sh
 ```
+
+The command starts FCC, waits for its authenticated health check, then launches
+the host Claude Code CLI through the local proxy. Pass normal Claude Code
+arguments directly, for example `./start.sh --resume`.
+
+For server-only startup in automation, use:
+
+```bash
+FCC_LAUNCH_CLAUDE=0 ./start.sh
+```
+
+Set `OMNIROUTE_CONTAINER_NAME` or `OMNIROUTE_NETWORK` before the command when
+your OmniRoute deployment uses different names.
 
 ### Verify
 
@@ -89,7 +118,7 @@ cp .env.container.example .env.container
 Expected healthy response:
 
 ```json
-{"status":"ok","provider":"open_router","model":"open_router/..."}
+{"status":"ok","provider":"lmstudio","model":"lmstudio/..."}
 ```
 
 ### Stop
@@ -100,7 +129,8 @@ Expected healthy response:
 
 ## Claude CLI (host-side)
 
-Run Claude CLI on host and point it at this local proxy:
+`start.sh` configures Claude Code automatically. To launch it manually, point
+the host CLI at the local proxy:
 
 ```bash
 export ANTHROPIC_BASE_URL=http://127.0.0.1:18082
