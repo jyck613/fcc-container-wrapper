@@ -7,7 +7,7 @@ CONTAINER_NAME="free-claude-code-isolated"
 OMNIROUTE_NETWORK="${OMNIROUTE_NETWORK:-hermes-net}"
 OMNIROUTE_CONTAINER_NAME="${OMNIROUTE_CONTAINER_NAME:-omniroute}"
 UPSTREAM_REPO="${UPSTREAM_REPO:-https://github.com/Alishahryar1/free-claude-code.git}"
-UPSTREAM_REF="${UPSTREAM_REF:-9d42318ece5bc2771d89607fbdf6077b017999b5}"
+UPSTREAM_REF="${UPSTREAM_REF:-63490e560fa1439b8297bfab8a8d22256c92708c}"
 FCC_BASE_URL="${FCC_BASE_URL:-http://127.0.0.1:18082}"
 
 if [[ ! -f .env.container ]]; then
