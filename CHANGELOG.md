@@ -27,7 +27,7 @@ The format follows Keep a Changelog and Semantic Versioning.
 ## [0.1.1] - 2026-06-24
 
 ### Changed
-- Bumped default `UPSTREAM_REF` from `9a2c5fbeb90c79cd0139a4044e05fee7d1ba056a` to `63490e560fa1439b8297bfab8a8d22256c92708c`.
+- Bumped default `UPSTREAM_REF` from `9a2c5fbeb90c79cd0139a4044e05fee7d1ba056a` to `724c005548301fcc2b105dc0b74e192a668131a3`.
 
 ## [0.1.0] - 2026-06-01
 

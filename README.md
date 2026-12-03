@@ -26,7 +26,7 @@ runtime story:
 - Upstream repository:
 	https://github.com/Alishahryar1/free-claude-code
 - Wrapper build pin (default):
-	`63490e560fa1439b8297bfab8a8d22256c92708c`
+	`724c005548301fcc2b105dc0b74e192a668131a3`
 - This repo wraps upstream runtime behavior and does not modify upstream code in
 	place.
 
@@ -55,7 +55,7 @@ runtime story:
 `./start.sh` checks this dependency before it builds FCC. It starts an existing
 stopped OmniRoute container, but does not create one because OmniRoute owns the
 persisted provider credentials and routing configuration. On this host, start
-it through `/vm-kb/hermes/run-hermes.sh`.
+it through `/vm-dn/hermes/run-hermes.sh`.
 
 ### Clone
 
@@ -99,6 +99,16 @@ actually served a request.
 The command starts FCC, waits for its authenticated health check, then launches
 the host Claude Code CLI through the local proxy. Pass normal Claude Code
 arguments directly, for example `./start.sh --resume`.
+
+By default, `start.sh` skips `docker build` when an existing local image already
+matches the configured `UPSTREAM_REPO` and `UPSTREAM_REF` labels. This keeps
+restarts fast on VM hosts.
+
+Force a rebuild when needed:
+
+```bash
+FORCE_BUILD=1 ./start.sh
+```
 
 For server-only startup in automation, use:
 
